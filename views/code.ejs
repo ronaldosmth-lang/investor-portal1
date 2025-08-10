@@ -1,0 +1,11 @@
+<h2>Investor Access</h2>
+<form method="post" action="/invest" class="card">
+  <label for="code">Enter your access code</label>
+  <input id="code" name="code" type="text" placeholder="e.g. 346791ace" autocomplete="off" required />
+  <% if (error) { %><div class="error"><%= error %></div><% } %>
+  <button type="submit">Continue</button>
+</form>
+
+<div class="note">
+  This private area is for authorized investors only. If you’ve lost your code, contact support.
+</div>

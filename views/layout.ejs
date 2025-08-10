@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= typeof title !== 'undefined' ? title : 'Investor Portal' %></title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">
+        <div class="crest">IB</div>
+        <div class="brand-text">
+          <div class="brand-name">International Bank & Trust</div>
+          <div class="brand-sub">Investor Private Area</div>
+        </div>
+      </div>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/invest">Investor Area</a>
+        <% if (signedIn) { %>
+          <form class="inline" method="post" action="/logout">
+            <button type="submit">Sign out</button>
+          </form>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <%- body %>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <%= new Date().getFullYear() %> International Bank & Trust. For information only.</div>
+      <div class="fineprint">Past performance is not indicative of future results. Balances are informational and may lag broker records.</div>
+    </div>
+  </footer>
+</body>
+</html>

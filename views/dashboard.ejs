@@ -1,0 +1,28 @@
+<h2>Account Summary</h2>
+<p class="hello">Good day, <strong><%= investor.name %></strong>.</p>
+
+<% if (summaries.length === 0) { %>
+  <div class="card">No accounts found for your profile.</div>
+<% } %>
+
+<% summaries.forEach(({account, summary}) => { %>
+  <div class="card">
+    <h3>Account <span class="mono"><%= account.id.slice(0,8) %></span> — Base: <%= account.base_currency %></h3>
+    <div class="grid">
+      <div>
+        <table class="ledger">
+          <tr><th>Deposits</th><td class="num"><%= summary.deposits.toFixed(2) %></td></tr>
+          <tr><th>Withdrawals</th><td class="num"><%= summary.withdrawals.toFixed(2) %></td></tr>
+          <tr><th>Net Invested</th><td class="num"><%= summary.net_invested.toFixed(2) %></td></tr>
+          <tr><th>Current Balance</th><td class="num emph"><%= summary.balance.toFixed(2) %></td></tr>
+          <tr><th>Net Gain %</th><td class="num <%= summary.net_gain_pct>=0? 'pos':'neg' %>"><%= summary.net_gain_pct.toFixed(2) %>%</td></tr>
+          <tr><th>Last Update</th><td><%= summary.latest_ts ? dayjs(summary.latest_ts).format('YYYY-MM-DD HH:mm') : '—' %></td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="placeholder-chart">Equity curve (placeholder)</div>
+        <div class="fineprint">Charts and detailed breakdowns coming soon.</div>
+      </div>
+    </div>
+  </div>
+<% }); %>
